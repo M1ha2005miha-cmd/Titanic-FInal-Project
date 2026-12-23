@@ -16,8 +16,8 @@ class TitanicNet(nn.Module):
             nn.LazyLinear(hidden_size),
             nn.ReLU(),
             nn.Dropout(dropout),
-            nn.Linear(hidden_size, 1)
-    )
+            nn.Linear(hidden_size, 1),
+        )
 
     def forward(self, x):
         """Пропускает признаки через слои и возвращает логиты."""
@@ -26,7 +26,7 @@ class TitanicNet(nn.Module):
 
 class TitanicNetClassifier(NeuralNetBinaryClassifier):
     """Обертка skorch, приводящая целевую переменную к float.
-    
+
     Функция потерь BCEWithLogitsLoss требует дробные метки,
     а Survived хранится как целые числа 1/0.
     """

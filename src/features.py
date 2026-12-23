@@ -1,8 +1,9 @@
-import pandas as pd
 import numpy as np
+import pandas as pd
+
 
 def add_title(df):
-    """ Добавляет новый признак "Title" - титул пассажира из столбца "Name".
+    """Добавляет новый признак "Title" - титул пассажира из столбца "Name".
     Редкие титулы объединяются в категорию "Rare".
 
     Args:
@@ -27,7 +28,7 @@ def add_title(df):
 
 
 def add_family_features(df):
-    """Добавляет признаки "FamilySize" и "FamilyGroup" - размер семьи и его группу. 
+    """Добавляет признаки "FamilySize" и "FamilyGroup" - размер семьи и его группу.
 
     Args:
         df: таблица с данными пассажиров в которой есть "SibSp" и "Parch"
@@ -54,24 +55,24 @@ def add_has_cabin(df):
         df: Таблица с данными пассажиров, в которой есть "Cabin"
 
     Returns:
-        Копию таблицы с новым признаком "HasCabin"
+        Копия таблицы с новым признаком "HasCabin"
     """
 
     df = df.copy()
     df["HasCabin"] = df["Cabin"].notna().astype(int)
-    
+
     return df
 
 
 def build_features(df):
-    """Добавляет все новые признаки: Title, FamilySize, FamilyGroup, HasCabiin, Fare.
+    """Добавляет все новые признаки: Title, FamilySize, FamilyGroup, HasCabin, Fare.
 
     Args:
         df: таблица с данными пассажиров, в которой есть столбцы
             "Name", "SibSp", "Parch", "Cabin", "Fare".
-    
+
     Returns:
-        Копию таблицы с 5 новыми признаками.
+        Копия таблицы с 4 новыми признаками и логарифмом "Fare".
     """
 
     df = add_title(df)

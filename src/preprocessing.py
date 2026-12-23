@@ -44,7 +44,7 @@ class TitleAgeImputer(BaseEstimator, TransformerMixin):
         Args:
             X: таблица признаков, в которой есть столбцы "Title" и "Age".
             y: не используется, нужен для совместимости со sklearn.
-        
+
         Returns:
             Этот же объект, уже обученный.
         """
@@ -53,7 +53,7 @@ class TitleAgeImputer(BaseEstimator, TransformerMixin):
         return self
 
     def transform(self, X):
-        """Заполняте пропуски Age запомненными медианами.
+        """Заполняет пропуски Age запомненными медианами.
 
         Args:
             X: таблица признаков, в которой есть столбцы "Title" и "Age".

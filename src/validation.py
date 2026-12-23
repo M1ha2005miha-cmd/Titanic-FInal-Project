@@ -64,7 +64,7 @@ def compare_models(models, preprocessor, X, y, cv, metrics):
         y: правильные ответы.
         cv: объект-разбиватель для кросс-валидации.
         metrics: список названий метрик.
-    
+
     Returns:
         Таблица pandas: строки - модели, столбцы - метрики, значения - средние по раундам.
     """
@@ -74,7 +74,7 @@ def compare_models(models, preprocessor, X, y, cv, metrics):
         pipeline = build_pipeline(preprocessor, model)
         scores = evaluate_model(pipeline, X, y, cv, metrics)
         results[name] = summarize_scores(scores, metrics)
-    
+
     return pd.DataFrame(results).T
 
 
@@ -89,10 +89,10 @@ def tune_model(pipeline, param_grid, X, y, cv):
         X: таблица признаков без целевого столбца.
         y: правильные ответы (1/0).
         cv: объект-разбиватель для кросс-валидации.
-    
+
     Returns:
         Обученный объект GridSearchCV с лучшими гиперпараметрами в best_params_,
-        их средней accuracy в best_score_ и готовым конвейром в best_estimator_.
+        их средней accuracy в best_score_ и готовым конвейером в best_estimator_.
     """
     search = GridSearchCV(pipeline, param_grid, cv=cv, scoring="accuracy", n_jobs=1)
     search.fit(X, y)

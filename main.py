@@ -14,7 +14,7 @@ def main():
 
     with open("config.yaml") as file:
         config = yaml.safe_load(file)
-    
+
     train_data, test_data = load_data(
         config["data"]["training_path"],
         config["data"]["test_path"]
@@ -27,7 +27,7 @@ def main():
         config["features"]["numeric"],
         config["features"]["categorical"]
     )
-   
+
     cv = build_cv(
         config["validation"]["n_splits"],
         config["validation"]["random_state"]
@@ -42,7 +42,7 @@ def main():
 
     models["voting"] = build_voting(models)
     models["stacking"] = build_stacking(models)
-    
+
     baseline = accuracy_score(y, predict_by_sex(train_data))
     print(f"Baseline(правило по полу): accuracy = {baseline:.3f}")
 
@@ -58,10 +58,7 @@ def main():
         path = f"{config['submission']['output_dir']}/submission_{name}.csv"
         make_submission(models[name], preprocessor, X, y, X_test, test_data["PassengerId"], path)
         print(f"Сохранен {path}")
-    
-   
 
 
 if __name__ == "__main__":
     main()
-
